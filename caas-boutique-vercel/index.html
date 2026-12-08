@@ -108,11 +108,11 @@ a{color:inherit;text-decoration:none}
 .item:nth-child(3n+2){margin-top:4rem}
 /* Load screen: spinning logo + 0-100% bar, shown once per visit */
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);transition:opacity .5s ease,visibility .5s}
-#loader .in{display:grid;justify-items:center;gap:1.6rem;width:min(240px,60vw)}
-#loader svg{width:68px;height:62px;transform-origin:50% 52%;animation:ldspin 1.4s cubic-bezier(.6,.1,.4,.9) infinite}
-#loader .bar{width:100%;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-#loader .bar i{display:block;height:100%;width:0;background:var(--ink)}
-#loader .pct{font-size:.85rem;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+#loader .in{display:grid;justify-items:center;gap:1.4rem;width:min(280px,66vw)}
+#loader svg{width:76px;height:70px;transform-origin:50% 52%;animation:ldspin 1.4s cubic-bezier(.6,.1,.4,.9) infinite}
+#loader .bar{width:100%;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#5D74C9 0%,#A9CBEA 18%,#9E2F4A 38%,#E9A33A 58%,#F3D24B 72%,#B9D83C 86%,#3F8A34 100%);clip-path:inset(0 100% 0 0 round 99px)}
+#loader .pct{font-size:1.15rem;font-weight:600;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums}
 #loader.done{opacity:0;visibility:hidden}
 .seen #loader{display:none}
 html.loading,html.loading body{overflow:hidden}
@@ -312,7 +312,7 @@ body{letter-spacing:-.005em}
     if ((loaded && t >= MIN) || t >= MAX) target = 100;
     shown += (target - shown) * 0.12;
     if (target === 100 && shown > 99.4) shown = 100;
-    bar.style.width = shown + "%";
+    bar.style.clipPath = "inset(0 " + (100 - shown) + "% 0 0 round 99px)";
     const n = Math.floor(shown);
     pct.textContent = n + "%"; el.setAttribute("aria-valuenow", n);
     if (shown < 100) return requestAnimationFrame(frame);
