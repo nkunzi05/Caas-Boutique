@@ -9,6 +9,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
+<script>try{if(sessionStorage.getItem("caasLoaded"))document.documentElement.classList.add("seen")}catch(e){}</script>
 <link rel="preload" as="image" href="images/opt/hero-m.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/opt/hero-l.webp" media="(min-width:861px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +106,19 @@ a{color:inherit;text-decoration:none}
 .item h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0 0 .3rem;line-height:1.2}
 .item p{margin:0 0 .9rem;color:var(--muted);font-size:.95rem;max-width:36ch}
 .item:nth-child(3n+2){margin-top:4rem}
+/* Load screen: spinning logo + 0-100% bar, shown once per visit */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);transition:opacity .5s ease,visibility .5s}
+#loader .in{display:grid;justify-items:center;gap:1.6rem;width:min(240px,60vw)}
+#loader svg{width:68px;height:62px;transform-origin:50% 52%;animation:ldspin 1.4s cubic-bezier(.6,.1,.4,.9) infinite}
+#loader .bar{width:100%;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--ink)}
+#loader .pct{font-size:.85rem;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+#loader.done{opacity:0;visibility:hidden}
+.seen #loader{display:none}
+html.loading,html.loading body{overflow:hidden}
+html.loading .fade,html.loading .hero .slide.on{animation-play-state:paused}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#loader svg{animation:none}}
 /* Collection slideshow */
 .cs{position:relative}
 .cs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -278,6 +292,40 @@ body{letter-spacing:-.005em}
     </symbol>
   </defs>
 </svg>
+
+<div id="loader" role="progressbar" aria-label="Loading Caas Boutique" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="in"><svg aria-hidden="true"><use href="#logo"/></svg><div class="bar"><i></i></div><span class="pct">0%</span></div>
+</div>
+<script>
+/* Load screen: at least 2s, at most 4s. Counts to 90% over 2s, then finishes when the page has loaded (or at 4s). */
+(() => {
+  const el = document.getElementById("loader");
+  if (document.documentElement.classList.contains("seen")) { el.remove(); return; }
+  document.documentElement.classList.add("loading");
+  const bar = el.querySelector(".bar i"), pct = el.querySelector(".pct"), t0 = performance.now();
+  const MIN = 2000, MAX = 4000;
+  let loaded = document.readyState === "complete", shown = 0;
+  addEventListener("load", () => { loaded = true; });
+  function frame(now) {
+    const t = now - t0;
+    let target = Math.min(90, t / MIN * 90);
+    if ((loaded && t >= MIN) || t >= MAX) target = 100;
+    shown += (target - shown) * 0.12;
+    if (target === 100 && shown > 99.4) shown = 100;
+    bar.style.width = shown + "%";
+    const n = Math.floor(shown);
+    pct.textContent = n + "%"; el.setAttribute("aria-valuenow", n);
+    if (shown < 100) return requestAnimationFrame(frame);
+    setTimeout(() => {
+      el.classList.add("done");
+      document.documentElement.classList.remove("loading");
+      try { sessionStorage.setItem("caasLoaded", "1"); } catch (e) {}
+      setTimeout(() => el.remove(), 600);
+    }, 250);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 
 <header class="top">
   <div class="wrap">
@@ -617,6 +665,12 @@ document.querySelectorAll(".item[data-col]").forEach(card => {
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   const lenis = new Lenis({ anchors: { offset: -80 } });
+  const root = document.documentElement;
+  if (root.classList.contains("loading")) {
+    lenis.stop();
+    const mo = new MutationObserver(() => { if (!root.classList.contains("loading")) { lenis.start(); mo.disconnect(); } });
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
