@@ -105,6 +105,25 @@ a{color:inherit;text-decoration:none}
 .item h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0 0 .3rem;line-height:1.2}
 .item p{margin:0 0 .9rem;color:var(--muted);font-size:.95rem;max-width:36ch}
 .item:nth-child(3n+2){margin-top:4rem}
+/* Collection slideshow */
+.cs{position:relative}
+.cs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.cs-track::-webkit-scrollbar{display:none}
+.cs-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;min-width:0}
+.cs-slide img{cursor:pointer}
+.cs-slide:first-child img{cursor:default}
+.item:hover .cs .cs-slide img{transform:none}
+.cs-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.cs-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(10,18,32,.15);transition:background .3s,transform .3s}
+.cs-dots i.on{background:#fff;transform:scale(1.3)}
+.cs-count{position:absolute;top:12px;right:12px;padding:.2rem .6rem;border-radius:999px;font-size:.78rem;color:#fff;background:rgba(10,18,32,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+.cs-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#1B2A3E;font-size:1.4rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .3s}
+.cs-btn.prev{left:12px}.cs-btn.next{right:12px}
+.cs:hover .cs-btn,.cs-btn:focus-visible{opacity:1}
+@media (hover:none){.cs-btn{display:none}}
+.cs-cap{position:absolute;left:12px;right:12px;bottom:32px;display:block;text-align:left;padding:.55rem .85rem;border:0;border-radius:14px;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#1B2A3E;font:inherit;cursor:pointer}
+.cs-cap time{display:block;font-size:.75rem;color:#6C727E}
+.cs-cap b{font-weight:400;font-size:.98rem;line-height:1.25}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.item:nth-child(3n+2){margin-top:0}.item:nth-child(even){margin-top:3rem}}
 @media (max-width:560px){.grid{grid-template-columns:1fr;gap:3rem}.item:nth-child(even){margin-top:0}}
 
@@ -309,47 +328,47 @@ body{letter-spacing:-.005em}
       <p>Most styles come in several colours and sizes. Ask us before you visit and we'll set pieces aside.</p>
     </div>
     <div class="grid">
-      <article class="item">
+      <article class="item" data-col="dresses">
         <div class="photo"><img data-img="7902" alt="Long dresses in mauve, rust, mustard and wine" loading="lazy"></div>
         <h3>Dresses</h3><p>Long sleeves, pleats, lace panels. For church, weddings and occasions.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about your dresses." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="sets">
         <div class="photo"><img data-img="sets" alt="Tailored jackets in cobalt and mustard over matching floral dresses" loading="lazy" style="object-position:72% center"></div>
         <h3>Two-piece sets</h3><p>Tailored jackets over matching dresses and skirts, ready for the big day.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about your two-piece sets." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="hats">
         <div class="photo"><img data-img="hats" alt="Occasion hats in gold, mustard, black and white sinamay on a glass counter" loading="lazy" style="object-position:61% center"></div>
         <h3>Occasion hats</h3><p>Wide-brim sinamay hats with flowers, bows and feathers.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about your occasion hats." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="fascinators">
         <div class="photo"><img data-img="fascinators" alt="A wall of fascinators in navy, gold, green, pink, black, cream, cobalt and red" loading="lazy" style="object-position:50% center"></div>
         <h3>Fascinators</h3><p>Feathers, loops and netting in every colour, to match any outfit.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about fascinators." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="menswear">
         <div class="photo"><img data-img="7922" alt="Men's paisley, linen and printed shirts above a rail of jackets, with a mannequin in a two-tone varsity jacket" loading="lazy" style="object-position:45% center"></div>
         <h3>Menswear</h3><p>Silk paisley and printed shirts, tailored trousers and jackets.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about menswear." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="blouses">
         <div class="photo"><img data-img="7910" alt="A sheer gold-foil blouse with a tie neck" loading="lazy"></div>
         <h3>Blouses</h3><p>Gold-foil chiffon, crisp black shirts, pieces to wear to the office.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about blouses." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="handbags">
         <div class="photo"><img data-img="7903" alt="A wall of structured handbags in black, tan, navy and striped canvas" loading="lazy"></div>
         <h3>Handbags</h3><p>Structured leather-look bags, canvas totes and clutches.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about handbags." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="luggage">
         <div class="photo"><img data-img="luggage" alt="Soft-shell suitcase sets in navy, cobalt and brown" loading="lazy" style="object-position:67% center"></div>
         <h3>Luggage</h3><p>Suitcase sets in three sizes, soft-shell and hard-shell.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about luggage." href="#">Enquire</a>
       </article>
-      <article class="item">
+      <article class="item" data-col="children">
         <div class="photo"><img data-img="7905" alt="Children's school backpacks with matching lunch bags" loading="lazy"></div>
         <h3>For the children</h3><p>School backpacks with matching lunch bags.</p>
         <a class="link" data-wa="Hello Caas Boutique, I'd like to ask about school bags." href="#">Enquire</a>
@@ -421,61 +440,70 @@ const IMGS = {
 
 /* ===== EDIT HERE =====
    WHATSAPP: the shop's number, international format, digits only (e.g. 263771234567).
-   NEW_IN: newest first. When new stock arrives, add one line at the top.
+   NEW_IN: the latest batch only, newest first. Each item has col = the collection it belongs to
+   (dresses, sets, skirts, hats, fascinators, menswear, blouses, handbags, luggage, children).
+   When a new batch arrives: move every NEW_IN item to the top of PAST, give them date:"Arrived <month>",
+   then put the new batch in NEW_IN. A collection with PAST items becomes a slideshow automatically.
+   If an item's col has no card in Collections yet, add an <article class="item" data-col="..."> for it.
 */
 const WHATSAPP = "263777306936";
 const NEW_IN = [
-  { img:"dec01", title:"Pleated maxi with gold-print hem", date:"Just in",
+  { img:"dec01", col:"skirts", title:"Pleated maxi with gold-print hem", date:"Just in",
     note:"A rust pleated skirt with a black and gold printed hem and matching belt, shown with a printed blouse. Also in dusty pink and black." },
-  { img:"dec02", title:"Floral jacket & dress set", date:"Just in",
+  { img:"dec02", col:"sets", title:"Floral jacket & dress set", date:"Just in",
     note:"A cream and brown floral jacket with contrast cuffs over a long brown dress. Also in navy and teal." },
-  { img:"dec03", title:"Olive embroidered shirt dress", date:"Just in",
+  { img:"dec03", col:"dresses", title:"Olive embroidered shirt dress", date:"Just in",
     note:"Button-through maxi with a collar, puff sleeves, a smocked waist and embroidered leaf detail." },
-  { img:"dec04", title:"Pearl-neck flutter dress", date:"Just in",
+  { img:"dec04", col:"dresses", title:"Pearl-neck flutter dress", date:"Just in",
     note:"Pearl-trimmed neckline and layered ruffle sleeves. In red, sage green, magenta and slate blue." },
-  { img:"dec05", title:"Lilac pearl-button dress", date:"Just in",
+  { img:"dec05", col:"dresses", title:"Lilac pearl-button dress", date:"Just in",
     note:"A collared swing dress with flutter sleeves and pearl buttons. Also in blush pink and charcoal." },
-  { img:"dec06", title:"Pleated skirt with gold buckle", date:"Just in",
+  { img:"dec06", col:"skirts", title:"Pleated skirt with gold buckle", date:"Just in",
     note:"A rust pleated maxi skirt with a statement gold belt. Also in navy." },
-  { img:"dec07", title:"Tiered maxi skirt", date:"Just in",
+  { img:"dec07", col:"skirts", title:"Tiered maxi skirt", date:"Just in",
     note:"Long and flowing with lace trim between the tiers. In wine, brown and black." },
-  { img:"dec08", title:"Denim maxi skirt", date:"Just in",
+  { img:"dec08", col:"skirts", title:"Denim maxi skirt", date:"Just in",
     note:"An A-line denim skirt with a drawstring waist and frayed hem." },
-  { img:"dec09", title:"Leopard pleated skirt", date:"Just in",
+  { img:"dec09", col:"skirts", title:"Leopard pleated skirt", date:"Just in",
     note:"Leopard-print pleats with a self-tie belt, shown beside a camel shirt." },
-  { img:"dec10", title:"Navy pleated skirt & print blouse", date:"Just in",
+  { img:"dec10", col:"skirts", title:"Navy pleated skirt & print blouse", date:"Just in",
     note:"Belted navy pleated skirts alongside floral print blouses." },
-  { img:"dec11", title:"Bold-print blouse & rose pleats", date:"Just in",
+  { img:"dec11", col:"blouses", title:"Bold-print blouse & rose pleats", date:"Just in",
     note:"Abstract print blouses in pink, mustard and black, with rose and black pleated skirts." },
-  { img:"dec12", title:"Olive shoulder-button dress", date:"Just in",
+  { img:"dec12", col:"dresses", title:"Olive shoulder-button dress", date:"Just in",
     note:"Short-sleeved and easy, with button detail at the shoulder." },
-  { img:"dec13", title:"Men's lion-print shirt", date:"Just in",
+  { img:"dec13", col:"menswear", title:"Men's lion-print shirt", date:"Just in",
     note:"Black shirt with a lion and diamond print. In teal, yellow and grey." },
-  { img:"dec14", title:"Men's printed shirts", date:"Just in",
+  { img:"dec14", col:"menswear", title:"Men's printed shirts", date:"Just in",
     note:"Short-sleeved shirts in grey, brown and black abstract prints." },
-  { img:"dec15", title:"Men's check shirt", date:"Just in",
+  { img:"dec15", col:"menswear", title:"Men's check shirt", date:"Just in",
     note:"Long-sleeved in brown check. Also in navy and grey." },
-  { img:"dec16", title:"Men's open-knit shirt", date:"Just in",
+  { img:"dec16", col:"menswear", title:"Men's open-knit shirt", date:"Just in",
     note:"Camp-collar knit shirt in olive. Also in rust and sand." },
-  { img:"dec17", title:"Men's button-collar polo", date:"Just in",
-    note:"Stretch polo with a button-down collar. In grey and white." },
-  { img:"new01", title:"Mustard jacket & floral dress", date:"Earlier",
+  { img:"dec17", col:"menswear", title:"Men's button-collar polo", date:"Just in",
+    note:"Stretch polo with a button-down collar. In grey and white." }
+];
+
+/* PAST: earlier batches, newest first. They no longer show in New in;
+   each item appears as an extra slide on its collection (col) below. */
+const PAST = [
+  { img:"new01", col:"sets", title:"Mustard jacket & floral dress", date:"Arrived October",
     note:"A cropped mustard jacket over a cream dress with a yellow floral border, finished with a fabric flower brooch." },
-  { img:"new02", title:"Flame-print tiered maxi", date:"Earlier",
+  { img:"new02", col:"dresses", title:"Flame-print tiered maxi", date:"Arrived October",
     note:"Pleated wrap neckline, puff sleeves and a tiered skirt. Also in mustard and wine." },
-  { img:"new03", title:"Peach jacquard two-piece", date:"Earlier",
+  { img:"new03", col:"sets", title:"Peach jacquard two-piece", date:"Arrived October",
     note:"A gold-foil jacquard jacket with pearl buttons over a pleated chiffon skirt, with matching sash and belt." },
-  { img:"new04", title:"Powder blue jacquard two-piece", date:"Earlier",
+  { img:"new04", col:"sets", title:"Powder blue jacquard two-piece", date:"Arrived October",
     note:"The same tailored set in blue and silver, with a flowing chiffon skirt, sash and belt." },
-  { img:"new05", title:"Lime eyelet shirt dress", date:"Earlier",
+  { img:"new05", col:"dresses", title:"Lime eyelet shirt dress", date:"Arrived October",
     note:"Collared and pearl-buttoned, with full sleeves and a swing skirt." },
-  { img:"new06", title:"Tie-dye satin dress", date:"Earlier",
+  { img:"new06", col:"dresses", title:"Tie-dye satin dress", date:"Arrived October",
     note:"Yellow and navy, with bow sleeves and a buttoned collar. Also in red." },
-  { img:"new07", title:"Tie-dye satin, in orange", date:"Earlier",
+  { img:"new07", col:"dresses", title:"Tie-dye satin, in orange", date:"Arrived October",
     note:"Orange and navy with a gold buckle belt. Also in yellow." },
-  { img:"new08", title:"Powder blue ruffle dress", date:"Earlier",
+  { img:"new08", col:"dresses", title:"Powder blue ruffle dress", date:"Arrived October",
     note:"Sleeveless, with a cascade of soft chiffon ruffles from the hip." },
-  { img:"new09", title:"Hot pink ruffle dress", date:"Earlier",
+  { img:"new09", col:"dresses", title:"Hot pink ruffle dress", date:"Arrived October",
     note:"The ruffle dress in a bold pink. Limited sizes." }
 ];
 
@@ -523,6 +551,14 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 })();
 
 const rail = document.getElementById("rail"), lb = document.getElementById("lb");
+function openItem(item) {
+  const im = document.getElementById("lbImg"); im.removeAttribute("srcset"); im.src = opt(item.img) + "-l.webp"; im.alt = item.title;
+  document.getElementById("lbDate").textContent = item.date;
+  document.getElementById("lbTitle").textContent = item.title;
+  document.getElementById("lbNote").textContent = item.note;
+  document.getElementById("lbAsk").href = waLink("Hello Caas Boutique, is this still available? " + item.title);
+  lb.showModal();
+}
 NEW_IN.forEach(item => {
   const b = document.createElement("button");
   b.className = "post";
@@ -531,20 +567,44 @@ NEW_IN.forEach(item => {
   b.querySelector("img").alt = item.title;
   b.querySelector("time").textContent = item.date;
   b.querySelector("b").textContent = item.title;
-  b.addEventListener("click", () => {
-    const im = document.getElementById("lbImg"); im.removeAttribute("srcset"); im.src = opt(item.img) + "-l.webp"; im.alt = item.title;
-    document.getElementById("lbDate").textContent = item.date;
-    document.getElementById("lbTitle").textContent = item.title;
-    document.getElementById("lbNote").textContent = item.note;
-    document.getElementById("lbAsk").href = waLink("Hello Caas Boutique, is this still available? " + item.title);
-    lb.showModal();
-  });
+  b.addEventListener("click", () => openItem(item));
   rail.appendChild(b);
 });
 document.querySelectorAll(".rail-ctl button").forEach(btn => btn.addEventListener("click", () => {
   rail.scrollBy({ left: +btn.dataset.dir * rail.clientWidth * 0.8, behavior: "smooth" });
 }));
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+/* Collection slideshows: the cover photo, then every earlier arrival in that collection */
+document.querySelectorAll(".item[data-col]").forEach(card => {
+  const extra = PAST.filter(p => p.col === card.dataset.col);
+  if (!extra.length) return;
+  const photo = card.querySelector(".photo"), cover = photo.querySelector("img");
+  const name = card.querySelector("h3").textContent, total = extra.length + 1;
+  photo.classList.add("cs");
+  photo.innerHTML = '<div class="cs-track" tabindex="0" role="region"></div><span class="cs-count"></span><button type="button" class="cs-btn prev" aria-label="Previous photo">‹</button><button type="button" class="cs-btn next" aria-label="Next photo">›</button><div class="cs-dots" aria-hidden="true"></div>';
+  const track = photo.querySelector(".cs-track"), dots = photo.querySelector(".cs-dots"), count = photo.querySelector(".cs-count");
+  track.setAttribute("aria-label", name + ": " + total + " photos");
+  const slide = (img, item) => {
+    const d = document.createElement("div"); d.className = "cs-slide"; d.appendChild(img);
+    if (item) {
+      const c = document.createElement("button"); c.type = "button"; c.className = "cs-cap";
+      c.innerHTML = "<time></time><b></b>"; c.querySelector("time").textContent = item.date; c.querySelector("b").textContent = item.title;
+      c.addEventListener("click", () => openItem(item)); img.addEventListener("click", () => openItem(item)); d.appendChild(c);
+    }
+    track.appendChild(d); dots.appendChild(document.createElement("i"));
+  };
+  slide(cover);
+  extra.forEach(item => { const im = document.createElement("img"); im.alt = item.title; im.loading = "lazy"; pic(im, item.img, SIZES.item); slide(im, item); });
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  const show = () => { const n = at(); [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n)); count.textContent = (n + 1) + " / " + total; };
+  const go = dir => track.scrollTo({ left: (Math.max(0, Math.min(total - 1, at() + dir))) * track.clientWidth, behavior: "smooth" });
+  photo.querySelector(".prev").addEventListener("click", () => go(-1));
+  photo.querySelector(".next").addEventListener("click", () => go(1));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+  track.addEventListener("scroll", show, { passive: true });
+  show();
+});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
