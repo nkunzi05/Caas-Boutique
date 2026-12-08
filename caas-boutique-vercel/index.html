@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caas Boutique · Bulawayo</title>
 <meta name="description" content="Caas Boutique — dresses, hats, menswear and bags for the whole family. See what's new and visit us in store.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preload" as="image" href="images/opt/hero-m.webp" media="(max-width:860px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/opt/hero-l.webp" media="(min-width:861px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
 <style>
 :root{
   --paper:#FFFFFF; --stone:#F1F1EF; --ink:#1B2A3E; --muted:#6C727E; --line:#DCDDE0;
-  --serif:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --sans:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Geist", "Helvetica Neue", Arial, sans-serif;
+  --sans:"Geist", "Helvetica Neue", Arial, sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -231,6 +235,11 @@ dialog .close{z-index:2;padding:.55rem 1rem;border-radius:999px;text-decoration:
   .top,.post .cap,.gallery figcaption,.visit .card,dialog .close,.rail-ctl button{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
   .hero .pane,.hero .addr{background:rgba(14,22,38,.8);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+/* Geist display: light weight, tight tracking for a quiet luxury feel */
+.hero h1,.head h2,.visit h2,.statement p,dialog h3{font-weight:300;letter-spacing:-.04em}
+.item h3,.post b{font-weight:400;letter-spacing:-.02em}
+.brand span{font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:1.05rem}
+body{letter-spacing:-.005em}
 </style>
 </head>
 <body>
